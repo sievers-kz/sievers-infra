@@ -6,19 +6,14 @@ services:
         aliases:
           - ${PROXY_ALIAS:?PROXY_ALIAS is not set}
 
-<<<<<<< Updated upstream
   # Публичный доступ к MinIO идёт через nginx (media-<окружение>.market.sievers.kz).
-  # Отдельный алиас, чтобы staging и production не пересекались по имени `minio`.
-  minio:
-    networks:
-      default: {}
-=======
+  # В общей сети proxy оба окружения видны по имени `minio`, поэтому:
+  # nginx ходит по алиасу с префиксом окружения, а backend по minio-internal из своей сети.
   minio:
     networks:
       default:
         aliases:
           - minio-internal
->>>>>>> Stashed changes
       proxy:
         aliases:
           - ${PROXY_ALIAS:?PROXY_ALIAS is not set}-minio
